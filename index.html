@@ -349,8 +349,31 @@
       background:linear-gradient(90deg,#fffdf5,#fdf4dd);border:1.5px solid var(--amber);
       border-radius:12px;padding:12px 16px;margin-bottom:14px;text-align:center;
     }
-    .mobile-view .m-lead .m-role{color:var(--amber);}
-    .mobile-view .m-lead .m-name{font-size:16px;color:var(--navy);}
+    .mobile-view .m-lead .m-role{color:var(--amber);display:block;margin-bottom:3px;}
+    .mobile-view .m-lead .m-name{font-size:16px;color:var(--navy);display:block;}
+
+    /* mobile hero */
+    .mobile-view .m-hero{
+      background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);
+      border-radius:18px;color:#fff;padding:22px 18px;margin:0 0 20px;
+      box-shadow:0 8px 24px rgba(11,36,64,.2);
+    }
+    .mobile-view .m-hero .m-logo{
+      height:88px;width:88px;object-fit:cover;background:#fff;border-radius:14px;
+      padding:7px;display:block;margin:0 auto 12px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+    }
+    .mobile-view .m-hero h1{font-size:19px;letter-spacing:1.6px;font-weight:800;text-align:center;color:#fff;margin:0 0 8px;}
+    .mobile-view .m-hero .rule{width:90px;height:3px;background:var(--gold-bright);border-radius:2px;margin:0 auto 10px;}
+    .mobile-view .m-hero p{font-size:12.5px;color:#b9cfe8;line-height:1.8;text-align:center;margin:0;}
+    .mobile-view .m-hero p em{font-style:normal;color:#f3d877;font-weight:700;}
+    .mobile-view .m-ignite-chip{
+      margin:14px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px;
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);
+      border-radius:14px;padding:12px 18px;width:max-content;
+    }
+    .mobile-view .m-ignite-chip img{height:40px;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:5px 10px;display:block;}
+    .mobile-view .m-ignite-chip span{font-size:9px;font-weight:800;letter-spacing:2px;color:#f3d877;text-transform:uppercase;}
+    .mobile-view .m-sub{display:block;font-size:9px;letter-spacing:1px;opacity:.85;text-transform:uppercase;margin-top:2px;}
 
     /* adjust chrome */
     .topnav,.hero,.site-footer{width:100%;border-radius:0;}
@@ -378,7 +401,7 @@
 </head>
 <body>
 
-<div class="mobile-hint">📱 Rotate your phone to landscape for the best view of this organogram.</div>
+
 <div id="stage-wrap">
 <div id="stage">
 
@@ -510,6 +533,37 @@
 </div>
 </div>
 
+<!-- ===== mobile view (auto-generated content below) ===== -->
+<div class="mobile-view">
+  <div class="m-hero">
+    <img class="m-logo" src="images/herc_logo.jpg" alt="HeRC logo">
+    <h1>HeRC · Health Research Cloud</h1>
+    <div class="rule"></div>
+    <p>Health Research Cloud (HeRC) is a youth-led initiative making complex scientific findings accessible and actionable for communities, healthcare professionals and students through its <em>Research Made Familiar</em> model.</p>
+    <div class="m-ignite-chip">
+      <img src="images/ignite_logo.png" alt="HeRC IGNITE Program">
+      <span>IGNITE Program</span>
+    </div>
+  </div>
+  <div id="mChart"></div>
+  <footer class="site-footer">
+    <div class="logo-chip"><img src="images/herc_logo.jpg" alt="HeRC logo"></div>
+    <div class="fw">
+      <b>HeRC · HEALTH RESEARCH CLOUD</b>
+      <span>Research Made Familiar</span>
+    </div>
+    <div class="fl">
+      <a class="flink li-row" href="https://www.linkedin.com/company/health-research-cloud-herc/" target="_blank" rel="noopener">
+        <svg class="li-logo" viewBox="0 0 24 24" fill="#0A66C2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        HeRC on LinkedIn
+      </a><br>
+      <img class="ignite-foot" src="images/ignite_logo.png" alt="HeRC IGNITE">
+      <br>
+      <a class="flink" href="#">HeRC Email</a>
+    </div>
+  </footer>
+</div>
+
 <script>
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
@@ -613,6 +667,85 @@ function drawLinks(){
 }
 window.addEventListener('resize', fit);
 window.addEventListener('load', fit);
+
+/* ===== build the mobile view from the same organogram data ===== */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function personText(p){
+  const em = p.querySelector('em');
+  let nm = p.textContent.trim();
+  if(em) nm = nm.replace(em.textContent,'').trim();
+  return {name:nm, tag: em ? em.textContent.trim() : null};
+}
+
+function buildMobile(){
+  const root = document.getElementById('mChart');
+  if(!root) return;
+  let html = '';
+
+  /* apex — team lead */
+  const apex = document.querySelector('#chart .apex');
+  if(apex){
+    const k = apex.querySelector('.kicker');
+    const w = apex.querySelector('.who');
+    html += '<div class="m-card"><div class="m-head" style="background:linear-gradient(90deg,#0b2440,#123a63)">'
+          + esc(k ? k.textContent : 'Team Lead · HeRC Main Team')
+          + '</div><div class="m-body"><div class="m-item"><span class="m-role">Team Lead</span>'
+          + '<span class="m-name">' + esc(w ? w.textContent.trim() : '( )') + '</span></div></div></div>';
+  }
+
+  /* coordination core + pillar clusters */
+  document.querySelectorAll('#chart .cluster').forEach(function(cl){
+    const c = cl.getAttribute('data-c') || '#0e7490';
+    const t = cl.querySelector('.cluster-head .t');
+    const s = cl.querySelector('.cluster-head .s');
+    let items = '';
+    cl.querySelectorAll('.card').forEach(function(card){
+      const roleEl = card.querySelector('.role');
+      const persons = card.querySelectorAll('.tl-person');
+      let names = [];
+      if(persons.length){
+        persons.forEach(function(p){
+          const info = personText(p);
+          names.push(info.tag ? info.name + ' · ' + info.tag : info.name);
+        });
+      } else {
+        const n = card.querySelector('.name');
+        if(n) names.push(n.textContent.trim());
+      }
+      const unnamed = names.length && names.every(function(x){return x === '( )';}) ? ' unnamed' : '';
+      items += '<div class="m-item"><span class="m-role">' + esc(roleEl ? roleEl.textContent : '') + '</span>'
+             + names.map(function(n){return '<span class="m-name' + unnamed + '">' + esc(n) + '</span>';}).join('')
+             + '</div>';
+    });
+    html += '<div class="m-card"><div class="m-head" style="background:' + c + '">'
+          + esc(t ? t.textContent : '')
+          + (s ? '<span class="m-sub">' + esc(s.textContent) + '</span>' : '')
+          + '</div><div class="m-body">' + items + '</div></div>';
+  });
+
+  /* ignite program panel */
+  const ig = document.getElementById('ignite');
+  if(ig){
+    let items = '';
+    const lead = ig.querySelector('.ignite-lead');
+    if(lead){
+      items += '<div class="m-lead"><span class="m-role">' + esc(lead.querySelector('.role').textContent)
+             + '</span><span class="m-name">' + esc(lead.querySelector('.name').textContent) + '</span></div>';
+    }
+    ig.querySelectorAll('.committee .m').forEach(function(m){
+      const r = m.querySelector('.role'), n = m.querySelector('.name');
+      items += '<div class="m-item"><span class="m-role">' + esc(r ? r.textContent : '')
+             + '</span><span class="m-name' + (n && n.classList.contains('unnamed') ? ' unnamed' : '') + '">'
+             + esc(n ? n.textContent : '') + '</span></div>';
+    });
+    html += '<div class="m-card"><div class="m-head ignite" style="background:linear-gradient(90deg,#b45309,#d97706)">HeRC IGNITE PROGRAM'
+          + '<span class="m-sub">A program within HeRC</span></div><div class="m-body">' + items + '</div></div>';
+  }
+
+  root.innerHTML = html;
+}
+buildMobile();
 document.fonts && document.fonts.ready.then(fit);
 
 fit();
