@@ -19,7 +19,7 @@
   body{font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);}
 
   #stage-wrap{width:100%;overflow:hidden;padding-bottom:40px;}
-  #stage{width:1800px;margin:0 auto;transform-origin:top center;position:relative;}
+  #stage{width:1800px;margin:0;transform-origin:top left;position:relative;}
 
   /* mobile hint */
   .mobile-hint{display:none;background:#fff7ed;border:1px dashed var(--amber);color:#92400e;
@@ -521,13 +521,15 @@ function fit(){
   // on narrow phones keep a minimum scale so text stays readable; allow horizontal scroll
   if (wrap.clientWidth < 768){
     s = Math.max(s, 0.48);
-    stage.style.transformOrigin = 'top left';
     wrap.style.width = '100vw';
   } else {
     s = Math.min(s, 1);
-    stage.style.transformOrigin = 'top center';
   }
+  // always scale from the top-left corner, then centre the scaled result precisely
+  stage.style.transformOrigin = 'top left';
   stage.style.transform = 'scale(' + s + ')';
+  const visW = 1800 * s;
+  stage.style.marginLeft = Math.max(0, (wrap.clientWidth - visW) / 2) + 'px';
   wrap.style.height = (stage.scrollHeight * s) + 'px';
   drawLinks();
 }
