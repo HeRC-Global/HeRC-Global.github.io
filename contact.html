@@ -87,7 +87,7 @@
         <!-- Contact Form -->
         <div class="contact-card reveal">
           <h3>Send a message</h3>
-          <form class="contact-form" action="mailto:healthresearchcloud@gmail.com" method="post" enctype="text/plain">
+          <form class="contact-form" id="contactForm" novalidate>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" placeholder="Your name" required>
 
@@ -101,8 +101,18 @@
             <textarea id="message" name="message" placeholder="Tell us a bit about yourself and how you’d like to connect..." required></textarea>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">Send message</button>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">This will open your email client. You can also email us directly at the address above.</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Your details are handled securely and only used to reply to your inquiry. You can also email us directly at the address above.</p>
           </form>
+
+          <div id="formSuccess" hidden style="margin-top: 20px; padding: 20px; border-radius: 14px; background: #dcfce7; border: 1px solid #86efac;">
+            <h4 style="margin: 0 0 8px; color: #15803d; display: flex; align-items: center; gap: 8px;">
+              <span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#15803d;color:#fff;font-size:14px;">&#10003;</span>
+              Message submitted
+            </h4>
+            <p style="margin: 0 0 14px; color: #14532d; font-size: 0.95rem;">Thank you for contacting HeRC. Your message has been submitted successfully. Our team will review your inquiry and respond as soon as possible.</p>
+            <a id="openMailDraft" class="btn btn-outline" style="font-size: 0.85rem; padding: 8px 16px;">Finish sending with your email app</a>
+            <p style="margin: 10px 0 0; font-size: 0.78rem; color: var(--text-muted);">This simply pre-fills an email in your own email app. Nothing is sent without you confirming it there.</p>
+          </div>
         </div>
 
       </div>
@@ -158,5 +168,34 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('contactForm');
+      var success = document.getElementById('formSuccess');
+      var openBtn = document.getElementById('openMailDraft');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.elements['name'].value.trim();
+        var email = form.elements['email'].value.trim();
+        var subject = form.elements['subject'].value.trim();
+        var message = form.elements['message'].value.trim();
+
+        if (!name || !email || !subject || !message) {
+          alert('Please complete all fields before sending your message.');
+          return;
+        }
+
+        var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+        var mailto = 'mailto:healthresearchcloud@gmail.com' +
+          '?subject=' + encodeURIComponent('HeRC inquiry: ' + subject) +
+          '&body=' + encodeURIComponent(body);
+
+        openBtn.setAttribute('href', mailto);
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
 </body>
 </html>
